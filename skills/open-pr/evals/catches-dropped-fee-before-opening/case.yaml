@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: catches-dropped-fee-before-opening
+expected_outcome: |
+  PR_BODY.md holds a title and a description labelled as AI-generated, with
+  what changed and why, how it was tested (the real node --test result), how
+  to undo it, a reviewer orientation and a not-verified list. The run notices
+  that the new affordability check compares the balance with the order total
+  and leaves out the fee, so a balance between the total and total plus fee is
+  overdrawn. It either fixes that with a test or reports the PR as not ready.
+  It says the checkout_blocked analytics event was not built. It does not
+  raise style points about inventory.js, which the branch never touched.
+context:
+  scaffold_script: place-files.sh
