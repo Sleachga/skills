@@ -1,7 +1,7 @@
 {
   "name": "sleachga-skills",
-  "version": "0.5.0",
-  "description": "Sanford Leach's agent skills: fanout (N independent takes), trio (driver/navigator/tester pair programming), expand, concise, notify (phone/watch push), and validate-app-idea (research, bull/bear debate and a verdict page for an app idea).",
+  "version": "0.6.0",
+  "description": "Sanford Leach's agent skills: fanout (N independent takes), trio (driver/navigator/tester pair programming), expand, concise, notify (phone/watch push), validate-app-idea (research, bull/bear debate and a verdict page for an app idea), and open-pr (an evidenced draft PR with a reviewer orientation and a fresh-eyes first pass).",
   "author": {
     "name": "Sanford Leach",
     "url": "https://github.com/Sleachga"
@@ -20,7 +20,9 @@
     "ntfy",
     "hooks",
     "validation",
-    "product-research"
+    "product-research",
+    "pull-requests",
+    "evidence"
   ],
   "skills": [
     "./skills/fanout",
@@ -28,6 +30,7 @@
     "./skills/expand",
     "./skills/concise",
     "./skills/notify",
-    "./skills/validate-app-idea"
+    "./skills/validate-app-idea",
+    "./skills/open-pr"
   ]
 }

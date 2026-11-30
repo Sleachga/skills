@@ -9,7 +9,7 @@
     {
       "name": "sleachga-skills",
       "source": "./",
-      "description": "Sanford Leach's agent skills: fanout (N independent takes), trio (driver/navigator/tester pair programming), expand, concise, notify (phone/watch push), and validate-app-idea (research, bull/bear debate and a verdict page for an app idea).",
+      "description": "Sanford Leach's agent skills: fanout (N independent takes), trio (driver/navigator/tester pair programming), expand, concise, notify (phone/watch push), validate-app-idea (research, bull/bear debate and a verdict page for an app idea), and open-pr (an evidenced draft PR with a reviewer orientation and a fresh-eyes first pass).",
       "category": "productivity",
       "keywords": [
         "skills",
@@ -23,7 +23,9 @@
         "ntfy",
         "hooks",
         "validation",
-        "product-research"
+        "product-research",
+        "pull-requests",
+        "evidence"
       ]
     }
   ]
