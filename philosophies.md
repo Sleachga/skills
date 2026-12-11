@@ -49,10 +49,16 @@ ever reads it. The record exists so a questioned run can be audited — by
 Sanford, or by an agent on his behalf — not as a reading assignment. A run
 that leaves no trace is the malfunction; an unread update is fine.
 
-## 7. Files are the system
+## 7. Files are the system — files first, then a real app
 
 The store, the config, and this constitution are plain, human-readable
 files — some in git, some not. Any agent can pick them up cold. If a
 platform dies, the system survives, because it was never in the platform.
 A leverage system you cannot pick up and move is a dependency, not a
 lever.
+
+Sequencing, decided the same night: **files first**. Once the files-based
+system is proven, an MCP server and a real app may be layered on top as
+interfaces over the files — a nicer way to read and steer the store, never
+a replacement for it. The files stay the source of truth, so the app can
+die without the system dying.
