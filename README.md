@@ -31,6 +31,12 @@ My Claude Code skills, installable as a plugin.
   never requests reviewers or approves. `skills/open-pr/evals/` holds its
   test cases.
 
+- **/fit-check** — check how a 3D item sits on a character before showing it:
+  a contact sheet of several bodies from 4 sides
+  (`skills/fit-check/scripts/sheet.mjs`), an automatic floating-parts gate,
+  then two independent reviewers (does it look right, could it be used
+  from that grip) and up to 3 fix rounds.
+
 ## Installation
 
 Inside Claude Code:
