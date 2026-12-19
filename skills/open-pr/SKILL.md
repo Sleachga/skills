@@ -186,8 +186,8 @@ Attaching them is your job. Do not ask the author to drag them in.
   still references by `./`, one per call.
 - Before you report, check that no `./` image reference is left in the body.
 - If the installed `gh` has no `--attach`, or there is no PR to attach to,
-  keep the `./` references and tell the user which files still need
-  attaching.
+  keep the `./` references, say in the body which files still need
+  attaching, and tell the user.
 
 Do not commit screenshots to the branch, and do not upload them to a
 third-party host unasked: either one publishes something the user did not ask
