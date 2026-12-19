@@ -158,13 +158,42 @@ headless browser run from the shell.
 - Keep secrets and real personal data out of frame. Use fixtures or seeded
   data.
 
-**Where the images go.** `gh` cannot upload an image into a PR. If the repo
-has a convention (a proof folder, an asset branch, a CI artifact), follow it.
-Otherwise save them in a folder outside the commit, name each file for what it
-shows (`pricing-320-after.png`), and list every file in the PR body with its
-view, state and width so the author can drag them in. Do not commit
-screenshots to the branch and do not upload them to a third-party host
-unasked: either one publishes something the user did not ask to publish.
+**Where the images go.** If the repo has a convention (a proof folder, an
+asset branch, a CI artifact), follow it. Otherwise:
+
+- Save the images in a folder outside the commit, and keep the body file
+  there too.
+- Name each image for what it shows (`pricing-320-after.png`).
+- In the body, reference each image by its relative path,
+  `![pricing 320 after](./pricing-320-after.png)`, and give its view, state
+  and width.
+- Attach the images when you open or update the PR, by passing `--attach` to
+  `gh pr create` or `gh pr edit` (gh 2.108 and later; up to 50 files a call).
+  gh uploads each attached file and rewrites its `./` reference to the
+  uploaded copy.
+
+Attaching them is your job. Do not ask the author to drag them in.
+
+- Show the images unfolded, never inside `<details>`: a folded image looks
+  missing.
+- Give each view a bold label with its images under it, not table cells,
+  which shrink a desktop shot until it is unreadable.
+- Cap narrow shots with `<img src=… width="420">` so a tall phone capture
+  doesn't fill the page.
+
+- An upload can fail on the network (`tls: bad record MAC`). Re-read the live
+  body with `gh pr view <n> --json body -q .body`, then retry the files it
+  still references by `./`, one per call, with `--attach` and no body flag.
+  Re-sending `--body-file` would put back the `./` references of images that
+  already uploaded.
+- Before you report, check that no `./` image reference is left in the body.
+- If the installed `gh` has no `--attach`, or there is no PR to attach to,
+  keep the `./` references, say in the body where the files are and which
+  still need attaching, and tell the user.
+
+Do not commit screenshots to the branch, and do not upload them to a
+third-party host unasked: either one publishes something the user did not ask
+to publish.
 
 Nothing that can render it: each visual check goes under NOT VERIFIED, with
 the exact shots someone should take (view, state, width).
@@ -279,9 +308,10 @@ template has no place for. Otherwise use this:
 
 **Screenshots.**
 
-| View and state | Width | Before | After |
-| --- | --- | --- | --- |
-| Pricing, Pro card | 1280 | `pricing-1280-before.png` | `pricing-1280-after.png` |
+**Pricing, Pro card, 1280 wide**
+
+![pricing 1280 before](./pricing-1280-before.png)
+![pricing 1280 after](./pricing-1280-after.png)
 
 **Comparisons.** …
 
@@ -317,7 +347,7 @@ twenty minutes, and every extra screen works against them.
 - A comparison table holds the rows that show the change, plus one or two that
   show what stayed the same. Not every input you tried.
 - Drop a part that does not apply (nothing visible changed means no
-  Screenshots table). The exceptions are Contracts touched and NOT VERIFIED,
+  Screenshots part). The exceptions are Contracts touched and NOT VERIFIED,
   where "none" is information.
 
 ## 6. Open
@@ -326,6 +356,8 @@ twenty minutes, and every extra screen works against them.
 git push -u origin HEAD
 gh pr create --draft --base <base> --title "<title>" --body-file <file>
 gh pr edit <number> --body-file <file>      # a PR already open for the branch
+# with screenshots: run from the body's folder, one --attach per image
+gh pr edit <number> --body-file <file> --attach './pricing-320-after.png#pricing 320 after'
 ```
 
 If the repo already has `ai-review-pending` and `ready-for-human-review`
@@ -344,7 +376,8 @@ Short, to the user:
   evidence exists for the change, no failing check, no open P1 or P2, and no
   unresolved intent mismatch
 - The NOT VERIFIED list. The user can often close these gaps and you cannot
-- Where the screenshots are, and that they still need attaching to the PR
+- How many screenshots are attached to the PR, and which still need attaching
+  and why (no `--attach`, no PR, or an upload that kept failing)
 - Findings: fixed (with the commit you added), open, and how many were dropped
   after disproof
 - The intent, asking them to confirm or correct it
