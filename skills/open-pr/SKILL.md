@@ -183,11 +183,13 @@ Attaching them is your job. Do not ask the author to drag them in.
 
 - An upload can fail on the network (`tls: bad record MAC`). Re-read the live
   body with `gh pr view <n> --json body -q .body`, then retry the files it
-  still references by `./`, one per call.
+  still references by `./`, one per call, with `--attach` and no body flag.
+  Re-sending `--body-file` would put back the `./` references of images that
+  already uploaded.
 - Before you report, check that no `./` image reference is left in the body.
 - If the installed `gh` has no `--attach`, or there is no PR to attach to,
-  keep the `./` references, say in the body which files still need
-  attaching, and tell the user.
+  keep the `./` references, say in the body where the files are and which
+  still need attaching, and tell the user.
 
 Do not commit screenshots to the branch, and do not upload them to a
 third-party host unasked: either one publishes something the user did not ask
@@ -306,9 +308,10 @@ template has no place for. Otherwise use this:
 
 **Screenshots.**
 
-| View and state | Width | Before | After |
-| --- | --- | --- | --- |
-| Pricing, Pro card | 1280 | `pricing-1280-before.png` | `pricing-1280-after.png` |
+**Pricing, Pro card, 1280 wide**
+
+![pricing 1280 before](./pricing-1280-before.png)
+![pricing 1280 after](./pricing-1280-after.png)
 
 **Comparisons.** …
 
@@ -344,7 +347,7 @@ twenty minutes, and every extra screen works against them.
 - A comparison table holds the rows that show the change, plus one or two that
   show what stayed the same. Not every input you tried.
 - Drop a part that does not apply (nothing visible changed means no
-  Screenshots table). The exceptions are Contracts touched and NOT VERIFIED,
+  Screenshots part). The exceptions are Contracts touched and NOT VERIFIED,
   where "none" is information.
 
 ## 6. Open
